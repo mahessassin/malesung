@@ -1,0 +1,14 @@
+{
+  "name": "Alih Aksara Malesung",
+  "short_name": "Aksara Malesung",
+  "description": "Alih aksara Latin ke aksara Malesung (Minahasa) dan sebaliknya.",
+  "lang": "id",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#2f6b55",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
