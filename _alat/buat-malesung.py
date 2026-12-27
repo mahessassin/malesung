@@ -410,7 +410,7 @@ for i, (q, _, h) in enumerate(FAQ):
     </details>''')
 lama_pembuat = re.search(r'    <details>\n      <summary><h3>Siapa yang membuat alih aksara Jawa ini\?</h3></summary>.*?</details>', s, re.S).group(0)
 baru_pembuat = lama_pembuat.replace('Siapa yang membuat alih aksara Jawa ini?', PEMBUAT_TANYA).replace(
-    'yang juga membuat <a href="../sunda/">alih aksara Sunda</a> dan font',
+    'yang juga membuat alat alih aksara dan font untuk aksara Nusantara lain di',
     'yang juga membuat alih aksara ' + ', '.join(f'<a href="../{k}/">{n}</a>' for k, n in AKSARA_LAIN[:-1]) + f', dan <a href="../{AKSARA_LAIN[-1][0]}/">{AKSARA_LAIN[-1][1]}</a>, serta font')
 assert baru_pembuat != lama_pembuat
 TANYA_HTML = f'''<section class="tanya" id="tanya"><div class="wrap">
@@ -502,6 +502,12 @@ rep('h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}',
 s = motif.pasang(s, 'malesung', '#1b201c')
 rep('.lead{', '.lead a{color:var(--aksen)}\n.lead{')
 assert not re.search(r'AksaraGayo|LutTawar|aksara\.terus\.in/gayo|\bgay\b|E140-E15F', s), 'sisa Gayo'
+# Kalimat pembuat diseragamkan: tidak mendaftar aksara satu per satu agar tidak usang setiap ada aksara baru
+def _seragam_pembuat(s):
+    import re as _re
+    return _re.sub(r'yang juga membuat .*?\.(?=[\s"<])', lambda m: ('yang juga membuat alat alih aksara dan font untuk aksara Nusantara lain di <a href="/">aksara.terus.in</a>.' if '<' in m.group(0) else 'yang juga membuat alat alih aksara dan font untuk aksara Nusantara lain di aksara.terus.in.'), s)
+
+s = _seragam_pembuat(s)
 open(TUJUAN, 'w').write(s)
 import versi
 versi.pasang()
