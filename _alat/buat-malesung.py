@@ -497,8 +497,6 @@ rep('/* Paribasan */', '/* Kepala bagian kata Minahasa */')
 sisa = re.findall('[ꦀ-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
 import motif
-rep('h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}',
-    'h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}\nh3 .aks{flex-shrink:0}\n@media (max-width:640px){h3:has(small){flex-wrap:wrap;row-gap:4px}h3 small{flex-basis:100%;margin-left:0}}')
 s = motif.pasang(s, 'malesung', '#1b201c')
 rep('.lead{', '.lead a{color:var(--aksen)}\n.lead{')
 assert not re.search(r'AksaraGayo|LutTawar|aksara\.terus\.in/gayo|\bgay\b|E140-E15F', s), 'sisa Gayo'
